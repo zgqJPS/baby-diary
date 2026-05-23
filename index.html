@@ -468,6 +468,7 @@
             }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <div class="container">
@@ -540,7 +541,7 @@
                     <div class="field"><label>用药</label><input type="text" placeholder="无/名称" id="medicine"></div>
                 </div>
                 <button class="btn-save" id="saveBabyBtn">✨ 保存宝宝记录</button>
-                <div class="save-hint">💾 数据保存在本机浏览器</div>
+                <div class="save-hint">💾 云端实时同步 · 全家共享</div>
             </div>
         </div>
 
@@ -645,6 +646,12 @@
 
     <script>
         (function() {
+            // ==================== Supabase 配置（请替换为你的真实值） ====================
+            const SUPABASE_URL = 'https://dzzuvrwrqezvuysoqvby.supabase.co/rest/v1/';      // 替换成你的 Project URL
+            const SUPABASE_ANON_KEY = 'sb_publishable_YFC4e4Lv2OxMQFpTRd-NHw_Jh5MVpOh';           // 替换成你的 anon public key
+            const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            // =========================================================================
+
             const BIRTH_DATE = new Date(2026, 4, 20, 7, 29, 0);
             let babyMood = '😊 开心';
             let momMood = '😊 开心';
@@ -657,6 +664,12 @@
                 const n = new Date();
                 const w = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
                 return `${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')} ${w[n.getDay()]}`;
+            }
+
+            // 纯日期字符串 YYYY.MM.DD (用于 Supabase 查询)
+            function getPureDateStr() {
+                const n = new Date();
+                return `${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')}`;
             }
 
             function updateAllDates() {
@@ -699,67 +712,97 @@
             }
 
             function save(k, d) { localStorage.setItem(todayKey(k), JSON.stringify(d)); }
-
             function load(k) {
                 const r = localStorage.getItem(todayKey(k));
                 return r ? JSON.parse(r) : null;
             }
 
-            function saveBaby() {
-                save('baby', {
-                    feedBreast: document.getElementById('feedBreast').value,
-                    feedBottle: document.getElementById('feedBottle').value,
-                    feedSolid: document.getElementById('feedSolid').value,
+            // ==================== 宝宝记录（Supabase 云同步） ====================
+            async function saveBaby() {
+                const record = {
+                    date: getPureDateStr(),
+                    user_name: '妈妈',
+                    feed_breast: document.getElementById('feedBreast').value,
+                    feed_bottle: document.getElementById('feedBottle').value,
+                    feed_solid: document.getElementById('feedSolid').value,
                     water: document.getElementById('waterIntake').value,
                     nap: document.getElementById('nap').value,
-                    nightWake: document.getElementById('nightWake').value,
+                    night_wake: document.getElementById('nightWake').value,
                     stool: document.getElementById('stool').value,
                     urine: document.getElementById('urine').value,
-                    tummyTime: document.getElementById('tummyTime').checked,
+                    tummy_time: document.getElementById('tummyTime').checked,
                     rolling: document.getElementById('rolling').checked,
                     sitting: document.getElementById('sitting').checked,
                     crawling: document.getElementById('crawling').checked,
                     standing: document.getElementById('standing').checked,
-                    newSkill: document.getElementById('newSkill').value,
-                    funMoment: document.getElementById('funMoment').value,
+                    new_skill: document.getElementById('newSkill').value,
+                    fun_moment: document.getElementById('funMoment').value,
                     temp: document.getElementById('temp').value,
                     skin: document.getElementById('skinStatus').value,
                     medicine: document.getElementById('medicine').value,
                     mood: babyMood
-                });
-                flashBtn('saveBabyBtn', '✨ 保存宝宝记录');
-            }
+                };
 
-            function loadBaby() {
-                const d = load('baby');
-                if (!d) return;
-                document.getElementById('feedBreast').value = d.feedBreast || '';
-                document.getElementById('feedBottle').value = d.feedBottle || '';
-                document.getElementById('feedSolid').value = d.feedSolid || '';
-                document.getElementById('waterIntake').value = d.water || '';
-                document.getElementById('nap').value = d.nap || '';
-                document.getElementById('nightWake').value = d.nightWake || '';
-                document.getElementById('stool').value = d.stool || '';
-                document.getElementById('urine').value = d.urine || '';
-                document.getElementById('tummyTime').checked = d.tummyTime || false;
-                document.getElementById('rolling').checked = d.rolling || false;
-                document.getElementById('sitting').checked = d.sitting || false;
-                document.getElementById('crawling').checked = d.crawling || false;
-                document.getElementById('standing').checked = d.standing || false;
-                document.getElementById('newSkill').value = d.newSkill || '';
-                document.getElementById('funMoment').value = d.funMoment || '';
-                document.getElementById('temp').value = d.temp || '';
-                document.getElementById('skinStatus').value = d.skin || '光滑';
-                document.getElementById('medicine').value = d.medicine || '';
-                if (d.mood) {
-                    babyMood = d.mood;
-                    document.getElementById('babyMoodText').innerText = d.mood;
-                    document.querySelectorAll('#tab-baby .mood-emoji').forEach(e => {
-                        e.classList.toggle('selected', d.mood.includes(e.dataset.mood));
-                    });
+                const { data, error } = await supabase
+                    .from('baby_records')
+                    .insert([record]);
+
+                if (error) {
+                    alert('保存失败：' + error.message);
+                } else {
+                    flashBtn('saveBabyBtn', '✨ 保存宝宝记录');
+                    await loadBaby();  // 保存后重新加载
                 }
             }
 
+            async function loadBaby() {
+                const today = getPureDateStr();
+                const { data, error } = await supabase
+                    .from('baby_records')
+                    .select('*')
+                    .eq('date', today)
+                    .order('created_at', { ascending: false })
+                    .limit(1);
+
+                if (error) {
+                    console.error('加载宝宝记录失败：', error);
+                    return;
+                }
+
+                if (data && data.length > 0) {
+                    const d = data[0];
+                    document.getElementById('feedBreast').value = d.feed_breast || '';
+                    document.getElementById('feedBottle').value = d.feed_bottle || '';
+                    document.getElementById('feedSolid').value = d.feed_solid || '';
+                    document.getElementById('waterIntake').value = d.water || '';
+                    document.getElementById('nap').value = d.nap || '';
+                    document.getElementById('nightWake').value = d.night_wake || '';
+                    document.getElementById('stool').value = d.stool || '';
+                    document.getElementById('urine').value = d.urine || '';
+                    document.getElementById('tummyTime').checked = d.tummy_time || false;
+                    document.getElementById('rolling').checked = d.rolling || false;
+                    document.getElementById('sitting').checked = d.sitting || false;
+                    document.getElementById('crawling').checked = d.crawling || false;
+                    document.getElementById('standing').checked = d.standing || false;
+                    document.getElementById('newSkill').value = d.new_skill || '';
+                    document.getElementById('funMoment').value = d.fun_moment || '';
+                    document.getElementById('temp').value = d.temp || '';
+                    document.getElementById('skinStatus').value = d.skin || '光滑';
+                    document.getElementById('medicine').value = d.medicine || '';
+                    if (d.mood) {
+                        babyMood = d.mood;
+                        document.getElementById('babyMoodText').innerText = d.mood;
+                        document.querySelectorAll('#tab-baby .mood-emoji').forEach(e => {
+                            e.classList.toggle('selected', d.mood.includes(e.dataset.mood));
+                        });
+                    }
+                } else {
+                    console.log('今天还没有宝宝记录');
+                }
+            }
+            // =====================================================================
+
+            // 妈妈记录（本地）
             function saveMom() {
                 save('mom', {
                     breastfeed: document.getElementById('momBreastfeed').value,
@@ -799,6 +842,7 @@
                 document.getElementById('momNote').value = d.note || '';
             }
 
+            // 学习记录（本地）
             function saveLearn() {
                 const tasks = [];
                 document.querySelectorAll('#babyTasks .task-check').forEach(cb => tasks.push({ name: cb.dataset.task, done: cb.checked }));
@@ -864,10 +908,8 @@
                 });
             }
 
-            // ========== 证件与疫苗逻辑 ==========
+            // ========== 证件与疫苗逻辑（本地） ==========
             const DOC_KEY = 'baby_docs_vaccines';
-
-            // 证件数据结构：id, 名称, 作用说明, 期限描述, 最晚天数(从出生算起)
             const CERT_LIST = [
                 { id: 'birth_cert', name: '出生医学证明', desc: '宝宝的第一张身份证，办理户口、医保等必需。一般在出生医院办理。', deadline: '出生后30天内', maxDays: 30 },
                 { id: 'household_reg', name: '户口登记', desc: '宝宝落户，享受教育、医疗等公民权利的基础。凭出生证明等办理。', deadline: '出生后1个月内（建议）', maxDays: 30 },
@@ -875,7 +917,6 @@
                 { id: 'vaccine_cert', name: '预防接种证', desc: '记录疫苗接种情况，入托、入学必备。通常在第一次接种时发放。', deadline: '出生后1个月内（首次接种时领取）', maxDays: 30 },
                 { id: 'id_card', name: '身份证（可选）', desc: '有需要可办理，方便出行、开户等，有效期5年。', deadline: '建议1岁内办理', maxDays: 365 }
             ];
-
             const VACCINE_LIST = [
                 { id: 'hbv1', name: '乙肝疫苗 第1针', desc: '预防乙型肝炎。出生后24小时内接种。', deadline: '出生24小时内', maxDays: 0 },
                 { id: 'bcg', name: '卡介苗', desc: '预防结核病。出生后尽快接种。', deadline: '出生后1个月内', maxDays: 30 },
@@ -895,11 +936,9 @@
                 const saved = localStorage.getItem(DOC_KEY);
                 return saved ? JSON.parse(saved) : {};
             }
-
             function saveDocState(state) {
                 localStorage.setItem(DOC_KEY, JSON.stringify(state));
             }
-
             function renderDocList() {
                 const state = getDocState();
                 const certContainer = document.getElementById('docListCert');
@@ -908,17 +947,13 @@
 
                 certContainer.innerHTML = CERT_LIST.map(item => {
                     const completed = state[item.id] || false;
-                    const overdue = !completed && ppDays > item.maxDays;
-                    const nearDeadline = !completed && ppDays <= item.maxDays && ppDays >= item.maxDays - 7;
                     let deadlineClass = '';
                     let deadlineText = item.deadline;
                     if (completed) {
                         deadlineClass = 'completed';
                         deadlineText = '✅ 已办理';
-                    } else if (overdue) {
+                    } else if (ppDays > item.maxDays) {
                         deadlineText = '⚠️ 已超期：' + item.deadline;
-                    } else if (nearDeadline) {
-                        deadlineText = '⏰ 即将截止：' + item.deadline;
                     }
                     return `<div class="doc-item ${completed ? 'completed' : ''}">
                         <input type="checkbox" class="doc-checkbox" data-id="${item.id}" ${completed ? 'checked' : ''}>
@@ -932,10 +967,9 @@
 
                 vaccineContainer.innerHTML = VACCINE_LIST.map(item => {
                     const completed = state[item.id] || false;
-                    const overdue = !completed && ppDays > item.maxDays;
                     let deadlineText = item.deadline;
                     if (completed) deadlineText = '✅ 已接种';
-                    else if (overdue) deadlineText = '⚠️ 建议尽快接种：' + item.deadline;
+                    else if (ppDays > item.maxDays) deadlineText = '⚠️ 建议尽快接种：' + item.deadline;
                     return `<div class="doc-item ${completed ? 'completed' : ''}">
                         <input type="checkbox" class="doc-checkbox" data-id="${item.id}" ${completed ? 'checked' : ''}>
                         <div class="doc-content">
@@ -946,7 +980,6 @@
                     </div>`;
                 }).join('');
 
-                // 绑定复选框事件
                 document.querySelectorAll('.doc-checkbox').forEach(cb => {
                     cb.addEventListener('change', function() {
                         const id = this.dataset.id;
@@ -957,15 +990,12 @@
                         updateDocReminder();
                     });
                 });
-
                 updateDocReminder();
             }
-
             function updateDocReminder() {
                 const state = getDocState();
                 const ppDays = getPPDays();
                 const alerts = [];
-
                 CERT_LIST.forEach(item => {
                     if (!state[item.id] && ppDays > item.maxDays - 7 && !state[item.id]) {
                         if (ppDays > item.maxDays) alerts.push(`📄 ${item.name} 已超期，请尽快办理`);
@@ -978,7 +1008,6 @@
                         else alerts.push(`💉 ${item.name} 应接种 (${item.deadline})`);
                     }
                 });
-
                 const alertBox = document.getElementById('docAlert');
                 const alertList = document.getElementById('docAlertList');
                 if (alerts.length > 0) {
@@ -990,16 +1019,14 @@
                     document.getElementById('docReminder').innerText = '📋 证件疫苗均已完成';
                 }
             }
-
             function saveDocPage() {
-                // 页面已经通过复选框实时保存，这里只做反馈
                 flashBtn('saveDocBtn', '📋 保存证件疫苗状态');
                 updateDocReminder();
             }
 
             function init() {
                 updateAllDates();
-                loadBaby();
+                loadBaby();      // 从 Supabase 加载宝宝记录
                 loadMom();
                 loadLearn();
                 renderDocList();
@@ -1012,7 +1039,6 @@
                 document.getElementById('saveMomBtn').addEventListener('click', saveMom);
                 document.getElementById('saveLearnBtn').addEventListener('click', saveLearn);
                 document.getElementById('saveDocBtn').addEventListener('click', saveDocPage);
-
                 document.getElementById('addTaskBtn').addEventListener('click', function() {
                     const inp = document.getElementById('customTaskInput');
                     const v = inp.value.trim();
