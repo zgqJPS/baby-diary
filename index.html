@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta property="og:title" content="小桐桐 · 家庭成长日记">
+    <meta property="og:description" content="宝宝记录·妈妈恢复·育儿学习·证件疫苗">
+    <title>🏡 小桐桐 · 家庭日记</title>
+    <style>
+        :root {
+            --bg: #fdf8f3;
+            --card: #fff;
+            --text: #4a3729;
+            --text-light: #7d6250;
+            --border: #ead9cc;
+            --shadow: 0 8px 24px rgba(140, 100, 70, 0.06);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', 'Apple Color Emoji', sans-serif;
+        }
+        body {
+            background: var(--bg);
+            padding: 10px 8px 36px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+        .container {
+            max-width: 540px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #5c4432;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .baby-info-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .baby-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #fce9db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            border: 2px solid #edd6c0;
+        }
+        .baby-details {
+            flex: 1;
+            min-width: 120px;
+        }
+        .baby-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a3324;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .baby-birth {
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+        .postpartum-badge {
+            background: #f1e0d6;
+            padding: 5px 12px;
+            border-radius: 26px;
+            font-weight: 500;
+            font-size: 0.82rem;
+            color: #5b3722;
+            white-space: nowrap;
+        }
+        .tab-nav {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            padding: 2px 0 6px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            background: #f3e8df;
+            border: 1.5px solid transparent;
+            padding: 9px 14px;
+            border-radius: 36px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5c4533;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s;
+            flex-shrink: 0;
+            min-height: 42px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-btn.active {
+            background: #bf9f88;
+            color: #fff;
+            border-color: #a8846c;
+            box-shadow: 0 4px 12px rgba(160, 110, 75, 0.25);
+            font-weight: 600;
+        }
+        .tab-btn.mom-tab.active {
+            background: #d9a7a7;
+            border-color: #c48a8a;
+            box-shadow: 0 4px 12px rgba(180, 120, 120, 0.25);
+        }
+        .tab-btn.learn-tab.active {
+            background: #9bb297;
+            border-color: #7d9579;
+            box-shadow: 0 4px 12px rgba(120, 140, 110, 0.25);
+        }
+        .tab-btn.doc-tab.active {
+            background: #a9b8c2;
+            border-color: #8b9ca8;
+            box-shadow: 0 4px 12px rgba(100, 120, 140, 0.25);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 16px 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6f523b;
+            margin: 14px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .section-title:first-child {
+            margin-top: 0;
+        }
+        .date-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .date-display {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4f3e30;
+        }
+        .reminder-tag {
+            background: #fce9dd;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #a5531d;
+            box-shadow: inset 0 0 0 1px #ffe3d1;
+            max-width: 190px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .reminder-tag.mom {
+            background: #fce8e8;
+            color: #a53d3d;
+            box-shadow: inset 0 0 0 1px #ffdfdf;
+        }
+        .reminder-tag.learn {
+            background: #e8f5e5;
+            color: #3d6b3d;
+            box-shadow: inset 0 0 0 1px #d4ebd0;
+        }
+        .reminder-tag.doc {
+            background: #e3edf2;
+            color: #2d5a6e;
+            box-shadow: inset 0 0 0 1px #d0dfe6;
+        }
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 6px;
+        }
+        .field {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .field label {
+            font-size: 0.82rem;
+            color: #7c624b;
+            min-width: 46px;
+            font-weight: 500;
+        }
+        .field input,
+        .field select {
+            background: #fcf7f2;
+            border: 1px solid #e5d2c2;
+            border-radius: 18px;
+            padding: 9px 12px;
+            font-size: 16px;
+            width: 100px;
+            outline: none;
+            color: #3b2a1d;
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 40px;
+        }
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b6b4b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 28px;
+        }
+        .field input:focus,
+        .field select:focus {
+            border-color: #c1a088;
+            background: #fffbf9;
+            box-shadow: 0 0 0 3px rgba(190, 150, 120, 0.08);
+        }
+        .field textarea {
+            width: 100%;
+            background: #fcf7f2;
+            border: 1px solid #e5d2c2;
+            border-radius: 18px;
+            padding: 10px 14px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 44px;
+            color: #3b2a1d;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        .field textarea:focus {
+            border-color: #c1a088;
+            background: #fffbf9;
+        }
+        .field input.wide {
+            width: 130px;
+        }
+        .check-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            margin: 4px 0;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 38px;
+        }
+        .check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #b9947a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .check-item label {
+            color: #4f3e2f;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .btn-save {
+            border: none;
+            border-radius: 44px;
+            padding: 14px 16px;
+            width: 100%;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #3b2a1d;
+            margin-top: 14px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            min-height: 48px;
+            -webkit-tap-highlight-color: transparent;
+            transition: 0.15s;
+            background: #dfc8b5;
+            border: 1px solid #cfb49e;
+        }
+        .btn-save.mom {
+            background: #e6cece;
+            border-color: #d4b0b0;
+        }
+        .btn-save.learn {
+            background: #c9d9c7;
+            border-color: #b2c4b0;
+        }
+        .btn-save.doc {
+            background: #cbd7df;
+            border-color: #b3c2cc;
+        }
+        .btn-save:active {
+            transform: scale(0.97);
+            filter: brightness(0.95);
+        }
+        .save-hint {
+            font-size: 0.7rem;
+            text-align: right;
+            color: #b09582;
+            margin-top: 4px;
+        }
+        .mood-row {
+            display: flex;
+            gap: 6px;
+            margin: 6px 0;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .mood-emoji {
+            font-size: 1.55rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: 0.12s;
+            padding: 4px;
+            border-radius: 50%;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-width: 36px;
+            text-align: center;
+        }
+        .mood-emoji.selected {
+            opacity: 1;
+            transform: scale(1.15);
+            background: #fef2e6;
+            box-shadow: 0 2px 8px rgba(160, 120, 80, 0.15);
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #ac907e;
+            margin-top: 16px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* 证件疫苗列表样式 */
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 8px 0;
+        }
+        .doc-item {
+            background: #fcfaf8;
+            border: 1px solid #ead9cc;
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .doc-item.completed {
+            opacity: 0.7;
+            background: #f8f5f1;
+            border-color: #e2d2c0;
+        }
+        .doc-check {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .doc-content {
+            flex: 1;
+        }
+        .doc-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #4a3729;
+        }
+        .doc-desc {
+            font-size: 0.78rem;
+            color: #7d6250;
+            margin: 4px 0;
+            line-height: 1.4;
+        }
+        .doc-deadline {
+            font-size: 0.75rem;
+            color: #b45f4c;
+            font-weight: 500;
+            background: #fff0eb;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+        .doc-deadline.completed {
+            background: #e8f0e8;
+            color: #4a6b4a;
+        }
+        .reminder-alert {
+            background: #fff4e9;
+            border-left: 5px solid #d97746;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: #5a3a2a;
+        }
+        .reminder-alert ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 6px;
+        }
+        .reminder-alert li {
+            padding: 4px 0 4px 8px;
+            font-weight: 500;
+        }
+        @media (max-width: 400px) {
+            .field input {
+                width: 80px;
+            }
+            .baby-info-card {
+                gap: 8px;
+                padding: 12px;
+            }
+            .tab-btn {
+                padding: 7px 11px;
+                font-size: 0.8rem;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">👣 小桐桐 · 家庭日记</div>
+        </div>
+
+        <div class="baby-info-card">
+            <div class="baby-avatar">👶</div>
+            <div class="baby-details">
+                <span class="baby-name">小桐桐</span>
+                <div class="baby-birth">🎂 2026.05.20 07:29</div>
+            </div>
+            <div class="postpartum-badge" id="postpartumDays">🌸 产后第 3 天</div>
+        </div>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="baby">🍼 宝宝记录</button>
+            <button class="tab-btn mom-tab" data-tab="mom">🌸 妈妈恢复</button>
+            <button class="tab-btn learn-tab" data-tab="learn">📚 育儿学习</button>
+            <button class="tab-btn doc-tab" data-tab="docs">📋 证件与疫苗</button>
+        </div>
+
+        <!-- 宝宝记录 -->
+        <div class="tab-content active" id="tab-baby">
+            <div class="section-card">
+                <div class="date-bar">
+                    <div class="date-display" id="babyDate">📅 加载中...</div>
+                    <div class="reminder-tag" id="babyReminder">⚠️ 新生儿期</div>
+                </div>
+                <div class="section-title">🍼 喂养日志</div>
+                <div class="input-row">
+                    <div class="field"><label>亲喂</label><input type="text" placeholder="次数/分钟" id="feedBreast"></div>
+                    <div class="field"><label>瓶喂</label><input type="text" placeholder="ml×次" id="feedBottle"></div>
+                    <div class="field"><label>辅食</label><input type="text" placeholder="新加/反应" id="feedSolid"></div>
+                </div>
+                <div class="input-row"><span style="color:#7b5f4b;font-size:0.82rem;">💧补水</span><input type="text" placeholder="ml" id="waterIntake" style="width:72px;margin-left:4px;"></div>
+                <div class="section-title">😴 睡眠 & 🧻 排泄</div>
+                <div class="input-row">
+                    <div class="field"><label>小睡</label><input type="text" placeholder="次数/总h" id="nap"></div>
+                    <div class="field"><label>夜醒</label><input type="text" placeholder="次数" id="nightWake"></div>
+                    <div class="field"><label>大便</label><input type="text" placeholder="性状/颜色" id="stool"></div>
+                    <div class="field"><label>小便</label><input type="text" placeholder="尿布次" id="urine"></div>
+                </div>
+                <div class="section-title">💪 发育里程碑</div>
+                <div class="check-group">
+                    <div class="check-item"><input type="checkbox" id="tummyTime"><label>俯卧抬头</label></div>
+                    <div class="check-item"><input type="checkbox" id="rolling"><label>翻身</label></div>
+                    <div class="check-item"><input type="checkbox" id="sitting"><label>独坐</label></div>
+                    <div class="check-item"><input type="checkbox" id="crawling"><label>爬行</label></div>
+                    <div class="check-item"><input type="checkbox" id="standing"><label>扶站</label></div>
+                </div>
+                <input type="text" placeholder="新动作/发音" id="newSkill" style="width:100%;margin-top:6px;background:#fcf7f2;border:1px solid #e2cfbf;border-radius:18px;padding:9px 13px;font-size:16px;">
+                <div class="section-title">📸 趣事 & ❤️ 心情</div>
+                <textarea placeholder="今天发生的可爱瞬间..." id="funMoment" rows="2" style="width:100%;background:#fcf7f2;border:1px solid #e2cfbf;border-radius:18px;padding:10px;font-size:16px;"></textarea>
+                <div class="mood-row">
+                    <span style="font-size:0.82rem;">心情：</span>
+                    <span class="mood-emoji selected" data-mood="开心" data-target="baby">😊</span>
+                    <span class="mood-emoji" data-mood="平静" data-target="baby">😌</span>
+                    <span class="mood-emoji" data-mood="粘人" data-target="baby">🥺</span>
+                    <span class="mood-emoji" data-mood="烦躁" data-target="baby">😤</span>
+                    <span class="mood-emoji" data-mood="好奇" data-target="baby">🤔</span>
+                    <span class="mood-emoji" data-mood="困倦" data-target="baby">😴</span>
+                    <span id="babyMoodText" style="color:#7a5e4b;margin-left:6px;font-size:0.85rem;">😊 开心</span>
+                </div>
+                <div class="section-title">🩺 健康</div>
+                <div class="input-row">
+                    <div class="field"><label>体温</label><input type="text" placeholder="℃" id="temp"></div>
+                    <div class="field"><label>皮肤</label><select id="skinStatus"><option>光滑</option><option>湿疹</option><option>口水疹</option><option>红屁屁</option><option>其他</option></select></div>
+                    <div class="field"><label>用药</label><input type="text" placeholder="无/名称" id="medicine"></div>
+                </div>
+                <button class="btn-save" id="saveBabyBtn">✨ 保存宝宝记录</button>
+                <div class="save-hint">💾 数据保存在本机浏览器</div>
+            </div>
+        </div>
+
+        <!-- 妈妈恢复 -->
+        <div class="tab-content" id="tab-mom">
+            <div class="section-card">
+                <div class="date-bar">
+                    <div class="date-display" id="momDate">📅 加载中...</div>
+                    <div class="reminder-tag mom" id="momReminder">🌸 产后恢复</div>
+                </div>
+                <div class="section-title">🤱 母乳情况</div>
+                <div class="input-row">
+                    <div class="field"><label>亲喂次</label><input type="text" placeholder="次" id="momBreastfeed"></div>
+                    <div class="field"><label>吸奶量</label><input type="text" placeholder="ml" id="momPump"></div>
+                    <div class="field"><label>乳房</label><select id="breastStatus"><option>正常</option><option>胀痛</option><option>硬块</option><option>皲裂</option></select></div>
+                </div>
+                <div class="section-title">🩹 身体恢复</div>
+                <div class="input-row">
+                    <div class="field"><label>恶露</label><select id="lochia"><option>血性</option><option>浆液</option><option>白色</option><option>已净</option></select></div>
+                    <div class="field"><label>伤口</label><select id="wound"><option>无/已愈</option><option>轻微不适</option><option>疼痛</option></select></div>
+                    <div class="field"><label>宫缩痛</label><select id="contraction"><option>无</option><option>轻微</option><option>明显</option></select></div>
+                </div>
+                <div class="section-title">😴 休息与饮食</div>
+                <div class="input-row">
+                    <div class="field"><label>睡眠</label><input type="text" placeholder="小时" id="momSleep"></div>
+                    <div class="field"><label>饮水</label><input type="text" placeholder="ml" id="momWater"></div>
+                    <div class="field"><label>加餐</label><input type="text" placeholder="种类" id="momSnack"></div>
+                </div>
+                <div class="section-title">❤️ 情绪与感受</div>
+                <div class="mood-row">
+                    <span style="font-size:0.82rem;">心情：</span>
+                    <span class="mood-emoji selected" data-mood="开心" data-target="mom">😊</span>
+                    <span class="mood-emoji" data-mood="疲惫" data-target="mom">😮‍💨</span>
+                    <span class="mood-emoji" data-mood="焦虑" data-target="mom">😟</span>
+                    <span class="mood-emoji" data-mood="感动" data-target="mom">🥲</span>
+                    <span class="mood-emoji" data-mood="烦躁" data-target="mom">😤</span>
+                    <span id="momMoodText" style="color:#7a5e4b;margin-left:6px;font-size:0.85rem;">😊 开心</span>
+                </div>
+                <textarea placeholder="身体感受、心情小记..." id="momNote" rows="2" style="width:100%;background:#fcf7f2;border:1px solid #e2cfbf;border-radius:18px;padding:10px;font-size:16px;"></textarea>
+                <button class="btn-save mom" id="saveMomBtn">🌸 保存妈妈记录</button>
+                <div class="save-hint">💾 数据保存在本机浏览器</div>
+            </div>
+        </div>
+
+        <!-- 育儿学习 -->
+        <div class="tab-content" id="tab-learn">
+            <div class="section-card">
+                <div class="date-bar">
+                    <div class="date-display" id="learnDate">📅 加载中...</div>
+                    <div class="reminder-tag learn" id="learnReminder">📚 学习提醒</div>
+                </div>
+                <div class="section-title">✅ 爸爸妈妈为小桐桐做的事</div>
+                <div class="check-group" id="babyTasks">
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="换尿布"><label>换尿布</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="洗澡"><label>洗澡</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="抚触/排气操"><label>抚触/排气操</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="脐部护理"><label>脐部护理</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="拍嗝"><label>拍嗝</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="讲故事/唱歌"><label>讲故事/唱歌</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="晒太阳"><label>晒太阳</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="黑白卡追视"><label>黑白卡追视</label></div>
+                    <div class="check-item"><input type="checkbox" class="task-check" data-task="亲子自拍"><label>亲子自拍</label></div>
+                </div>
+                <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <input type="text" placeholder="添加其他任务..." id="customTaskInput" style="flex:1;min-width:120px;background:#fcf7f2;border:1px solid #e2cfbf;border-radius:18px;padding:9px 13px;font-size:16px;">
+                    <button id="addTaskBtn" style="padding:9px 15px;border-radius:18px;border:1px solid #c4c4c4;background:#f0ede8;font-size:0.85rem;cursor:pointer;white-space:nowrap;min-height:40px;">➕ 添加</button>
+                </div>
+                <div class="section-title">📖 今日学习笔记</div>
+                <div class="field" style="margin-bottom:8px;"><label>喂养知识</label><textarea placeholder="按需喂养信号、母乳储存方法..." id="learnFeeding" rows="2"></textarea></div>
+                <div class="field" style="margin-bottom:8px;"><label>早教游戏</label><textarea placeholder="黑白卡追视、温柔抚触手法..." id="learnPlay" rows="2"></textarea></div>
+                <div class="field" style="margin-bottom:8px;"><label>护理技巧</label><textarea placeholder="脐带消毒步骤、洗澡水温..." id="learnCare" rows="2"></textarea></div>
+                <div class="field"><label>爸妈感悟</label><textarea placeholder="今天学到的育儿心得..." id="learnNote" rows="2"></textarea></div>
+                <button class="btn-save learn" id="saveLearnBtn">📚 保存学习记录</button>
+                <div class="save-hint">💾 数据保存在本机浏览器</div>
+            </div>
+        </div>
+
+        <!-- 证件与疫苗 -->
+        <div class="tab-content" id="tab-docs">
+            <div class="section-card">
+                <div class="date-bar">
+                    <div class="date-display" id="docDate">📅 加载中...</div>
+                    <div class="reminder-tag doc" id="docReminder">📋 证件疫苗提醒</div>
+                </div>
+                <div class="reminder-alert" id="docAlert" style="display:none;">
+                    <strong>⏰ 待办提醒</strong>
+                    <ul id="docAlertList"></ul>
+                </div>
+                <div class="section-title">📄 宝宝证件</div>
+                <div class="doc-list" id="docListCert"></div>
+                <div class="section-title">💉 计划免疫疫苗</div>
+                <div class="doc-list" id="docListVaccine"></div>
+                <button class="btn-save doc" id="saveDocBtn">📋 保存证件疫苗状态</button>
+                <div class="save-hint">💾 勾选后即视为已办理/已接种，不再提醒</div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            🌱 每一天的记录，都是送给未来小桐桐的礼物。<br>爸爸妈妈也要照顾好自己 ❤️
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const BIRTH_DATE = new Date(2026, 4, 20, 7, 29, 0);
+            let babyMood = '😊 开心';
+            let momMood = '😊 开心';
+
+            function getPPDays() {
+                return Math.floor((Date.now() - BIRTH_DATE.getTime()) / 86400000);
+            }
+
+            function fmtDate() {
+                const n = new Date();
+                const w = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+                return `${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,'0')}.${String(n.getDate()).padStart(2,'0')} ${w[n.getDay()]}`;
+            }
+
+            function updateAllDates() {
+                const ds = fmtDate();
+                document.getElementById('babyDate').innerText = '📅 ' + ds;
+                document.getElementById('momDate').innerText = '📅 ' + ds;
+                document.getElementById('learnDate').innerText = '📅 ' + ds;
+                document.getElementById('docDate').innerText = '📅 ' + ds;
+                const pp = getPPDays();
+                document.getElementById('postpartumDays').innerText = '🌸 产后第 ' + pp + ' 天';
+
+                let mr = '🌸 产后恢复';
+                if (pp <= 3) mr = '🌸 产后初期：多躺少坐，注意伤口与恶露';
+                else if (pp <= 7) mr = '🌸 产后第一周：适当下床活动，关注情绪';
+                else if (pp <= 14) mr = '🌸 产后第二周：体力逐步恢复，可做温和拉伸';
+                else if (pp <= 28) mr = '🌸 产褥期：均衡营养，凯格尔运动';
+                else if (pp <= 42) mr = '🌸 产后检查临近，记录身体变化';
+                else mr = '🌸 逐步恢复日常，关注盆底肌';
+                document.getElementById('momReminder').innerText = mr;
+
+                const td = pp;
+                let br = '⚠️ 新生儿期：黄疸观察 · 脐部护理 · 按需喂养';
+                if (td > 30 && td <= 90) br = '🐣 1-3月：俯卧抬头 · 胀气缓解';
+                else if (td > 90 && td <= 180) br = '🐻 4-6月：辅食添加 · 翻身安全';
+                else if (td > 180 && td <= 270) br = '🦊 7-9月：爬行安全 · 分离焦虑';
+                else if (td > 270) br = '🦁 10-12月：学步观察 · 语言启蒙';
+                document.getElementById('babyReminder').innerText = br;
+
+                let lr = '📚 新生儿护理：拍嗝、脐部、洗澡、抚触';
+                if (td > 30 && td <= 90) lr = '📚 早教启蒙：黑白卡、俯卧抬头练习';
+                else if (td > 90 && td <= 180) lr = '📚 辅食知识：高铁米粉、食材排敏';
+                else if (td > 180 && td <= 270) lr = '📚 大运动引导：爬行、扶站安全';
+                else if (td > 270) lr = '📚 语言与认知：绘本共读、指令游戏';
+                document.getElementById('learnReminder').innerText = lr;
+            }
+
+            function todayKey(pref) {
+                const n = new Date();
+                return pref + '_' + n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+            }
+
+            function save(k, d) { localStorage.setItem(todayKey(k), JSON.stringify(d)); }
+
+            function load(k) {
+                const r = localStorage.getItem(todayKey(k));
+                return r ? JSON.parse(r) : null;
+            }
+
+            function saveBaby() {
+                save('baby', {
+                    feedBreast: document.getElementById('feedBreast').value,
+                    feedBottle: document.getElementById('feedBottle').value,
+                    feedSolid: document.getElementById('feedSolid').value,
+                    water: document.getElementById('waterIntake').value,
+                    nap: document.getElementById('nap').value,
+                    nightWake: document.getElementById('nightWake').value,
+                    stool: document.getElementById('stool').value,
+                    urine: document.getElementById('urine').value,
+                    tummyTime: document.getElementById('tummyTime').checked,
+                    rolling: document.getElementById('rolling').checked,
+                    sitting: document.getElementById('sitting').checked,
+                    crawling: document.getElementById('crawling').checked,
+                    standing: document.getElementById('standing').checked,
+                    newSkill: document.getElementById('newSkill').value,
+                    funMoment: document.getElementById('funMoment').value,
+                    temp: document.getElementById('temp').value,
+                    skin: document.getElementById('skinStatus').value,
+                    medicine: document.getElementById('medicine').value,
+                    mood: babyMood
+                });
+                flashBtn('saveBabyBtn', '✨ 保存宝宝记录');
+            }
+
+            function loadBaby() {
+                const d = load('baby');
+                if (!d) return;
+                document.getElementById('feedBreast').value = d.feedBreast || '';
+                document.getElementById('feedBottle').value = d.feedBottle || '';
+                document.getElementById('feedSolid').value = d.feedSolid || '';
+                document.getElementById('waterIntake').value = d.water || '';
+                document.getElementById('nap').value = d.nap || '';
+                document.getElementById('nightWake').value = d.nightWake || '';
+                document.getElementById('stool').value = d.stool || '';
+                document.getElementById('urine').value = d.urine || '';
+                document.getElementById('tummyTime').checked = d.tummyTime || false;
+                document.getElementById('rolling').checked = d.rolling || false;
+                document.getElementById('sitting').checked = d.sitting || false;
+                document.getElementById('crawling').checked = d.crawling || false;
+                document.getElementById('standing').checked = d.standing || false;
+                document.getElementById('newSkill').value = d.newSkill || '';
+                document.getElementById('funMoment').value = d.funMoment || '';
+                document.getElementById('temp').value = d.temp || '';
+                document.getElementById('skinStatus').value = d.skin || '光滑';
+                document.getElementById('medicine').value = d.medicine || '';
+                if (d.mood) {
+                    babyMood = d.mood;
+                    document.getElementById('babyMoodText').innerText = d.mood;
+                    document.querySelectorAll('#tab-baby .mood-emoji').forEach(e => {
+                        e.classList.toggle('selected', d.mood.includes(e.dataset.mood));
+                    });
+                }
+            }
+
+            function saveMom() {
+                save('mom', {
+                    breastfeed: document.getElementById('momBreastfeed').value,
+                    pump: document.getElementById('momPump').value,
+                    breastStatus: document.getElementById('breastStatus').value,
+                    lochia: document.getElementById('lochia').value,
+                    wound: document.getElementById('wound').value,
+                    contraction: document.getElementById('contraction').value,
+                    sleep: document.getElementById('momSleep').value,
+                    water: document.getElementById('momWater').value,
+                    snack: document.getElementById('momSnack').value,
+                    mood: momMood,
+                    note: document.getElementById('momNote').value
+                });
+                flashBtn('saveMomBtn', '🌸 保存妈妈记录');
+            }
+
+            function loadMom() {
+                const d = load('mom');
+                if (!d) return;
+                document.getElementById('momBreastfeed').value = d.breastfeed || '';
+                document.getElementById('momPump').value = d.pump || '';
+                document.getElementById('breastStatus').value = d.breastStatus || '正常';
+                document.getElementById('lochia').value = d.lochia || '血性';
+                document.getElementById('wound').value = d.wound || '无/已愈';
+                document.getElementById('contraction').value = d.contraction || '无';
+                document.getElementById('momSleep').value = d.sleep || '';
+                document.getElementById('momWater').value = d.water || '';
+                document.getElementById('momSnack').value = d.snack || '';
+                if (d.mood) {
+                    momMood = d.mood;
+                    document.getElementById('momMoodText').innerText = d.mood;
+                    document.querySelectorAll('#tab-mom .mood-emoji').forEach(e => {
+                        e.classList.toggle('selected', d.mood.includes(e.dataset.mood));
+                    });
+                }
+                document.getElementById('momNote').value = d.note || '';
+            }
+
+            function saveLearn() {
+                const tasks = [];
+                document.querySelectorAll('#babyTasks .task-check').forEach(cb => tasks.push({ name: cb.dataset.task, done: cb.checked }));
+                const ct = [];
+                document.querySelectorAll('.custom-task-check').forEach(cb => ct.push({ name: cb.dataset.task, done: cb.checked }));
+                save('learn', { tasks, customTasks: ct, feeding: document.getElementById('learnFeeding').value, play: document.getElementById('learnPlay').value, care: document.getElementById('learnCare').value, note: document.getElementById('learnNote').value });
+                flashBtn('saveLearnBtn', '📚 保存学习记录');
+            }
+
+            function loadLearn() {
+                const d = load('learn');
+                if (!d) return;
+                if (d.tasks) d.tasks.forEach(t => {
+                    const cb = document.querySelector('.task-check[data-task="' + t.name + '"]');
+                    if (cb) cb.checked = t.done;
+                });
+                document.querySelectorAll('.custom-task-item').forEach(e => e.remove());
+                if (d.customTasks) d.customTasks.forEach(t => addCustomTask(t.name, t.done));
+                document.getElementById('learnFeeding').value = d.feeding || '';
+                document.getElementById('learnPlay').value = d.play || '';
+                document.getElementById('learnCare').value = d.care || '';
+                document.getElementById('learnNote').value = d.note || '';
+            }
+
+            function addCustomTask(name, done) {
+                const div = document.createElement('div');
+                div.className = 'check-item custom-task-item';
+                div.innerHTML = '<input type="checkbox" class="custom-task-check" data-task="' + name + '" ' + (done ? 'checked' : '') + '><label>' + name + '</label>';
+                document.getElementById('babyTasks').appendChild(div);
+            }
+
+            function flashBtn(id, orig) {
+                const b = document.getElementById(id);
+                b.innerText = '✅ 已保存';
+                b.style.background = '#c7e0c5';
+                setTimeout(() => { b.innerText = orig; b.style.background = ''; }, 1400);
+            }
+
+            function switchTab(tabId) {
+                document.querySelectorAll('.tab-content').forEach(e => e.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(e => e.classList.remove('active'));
+                document.getElementById('tab-' + tabId).classList.add('active');
+                const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+                if (btn) btn.classList.add('active');
+            }
+
+            function initMoods() {
+                document.querySelectorAll('.mood-emoji').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const target = this.dataset.target;
+                        const siblings = document.querySelectorAll('.mood-emoji[data-target="' + target + '"]');
+                        siblings.forEach(e => e.classList.remove('selected'));
+                        this.classList.add('selected');
+                        const moodStr = this.innerText + ' ' + this.dataset.mood;
+                        if (target === 'baby') {
+                            babyMood = moodStr;
+                            document.getElementById('babyMoodText').innerText = moodStr;
+                        } else {
+                            momMood = moodStr;
+                            document.getElementById('momMoodText').innerText = moodStr;
+                        }
+                    });
+                });
+            }
+
+            // ========== 证件与疫苗逻辑 ==========
+            const DOC_KEY = 'baby_docs_vaccines';
+
+            // 证件数据结构：id, 名称, 作用说明, 期限描述, 最晚天数(从出生算起)
+            const CERT_LIST = [
+                { id: 'birth_cert', name: '出生医学证明', desc: '宝宝的第一张身份证，办理户口、医保等必需。一般在出生医院办理。', deadline: '出生后30天内', maxDays: 30 },
+                { id: 'household_reg', name: '户口登记', desc: '宝宝落户，享受教育、医疗等公民权利的基础。凭出生证明等办理。', deadline: '出生后1个月内（建议）', maxDays: 30 },
+                { id: 'med_insurance', name: '新生儿医保卡', desc: '享受医疗报销待遇，出生后即可参保，越早办理越好。', deadline: '出生后90天内（享受追溯报销）', maxDays: 90 },
+                { id: 'vaccine_cert', name: '预防接种证', desc: '记录疫苗接种情况，入托、入学必备。通常在第一次接种时发放。', deadline: '出生后1个月内（首次接种时领取）', maxDays: 30 },
+                { id: 'id_card', name: '身份证（可选）', desc: '有需要可办理，方便出行、开户等，有效期5年。', deadline: '建议1岁内办理', maxDays: 365 }
+            ];
+
+            const VACCINE_LIST = [
+                { id: 'hbv1', name: '乙肝疫苗 第1针', desc: '预防乙型肝炎。出生后24小时内接种。', deadline: '出生24小时内', maxDays: 0 },
+                { id: 'bcg', name: '卡介苗', desc: '预防结核病。出生后尽快接种。', deadline: '出生后1个月内', maxDays: 30 },
+                { id: 'hbv2', name: '乙肝疫苗 第2针', desc: '加强免疫。', deadline: '1月龄', maxDays: 30 },
+                { id: 'opv1', name: '脊灰灭活疫苗 第1针', desc: '预防脊髓灰质炎（小儿麻痹）。', deadline: '2月龄', maxDays: 60 },
+                { id: 'dtp1', name: '百白破疫苗 第1针', desc: '预防百日咳、白喉、破伤风。', deadline: '3月龄', maxDays: 90 },
+                { id: 'opv2', name: '脊灰灭活疫苗 第2针', desc: '加强免疫。', deadline: '3月龄', maxDays: 90 },
+                { id: 'dtp2', name: '百白破疫苗 第2针', desc: '加强免疫。', deadline: '4月龄', maxDays: 120 },
+                { id: 'opv3', name: '脊灰减毒活疫苗 第3剂', desc: '口服剂型加强。', deadline: '4月龄', maxDays: 120 },
+                { id: 'dtp3', name: '百白破疫苗 第3针', desc: '基础免疫完成。', deadline: '5月龄', maxDays: 150 },
+                { id: 'hbv3', name: '乙肝疫苗 第3针', desc: '完成基础免疫。', deadline: '6月龄', maxDays: 180 },
+                { id: 'flu', name: '流感疫苗', desc: '每年秋冬季节接种，6月龄以上可种。', deadline: '6月龄后每年', maxDays: 180 },
+                { id: 'mmr', name: '麻腮风疫苗', desc: '预防麻疹、腮腺炎、风疹。', deadline: '8月龄', maxDays: 240 }
+            ];
+
+            function getDocState() {
+                const saved = localStorage.getItem(DOC_KEY);
+                return saved ? JSON.parse(saved) : {};
+            }
+
+            function saveDocState(state) {
+                localStorage.setItem(DOC_KEY, JSON.stringify(state));
+            }
+
+            function renderDocList() {
+                const state = getDocState();
+                const certContainer = document.getElementById('docListCert');
+                const vaccineContainer = document.getElementById('docListVaccine');
+                const ppDays = getPPDays();
+
+                certContainer.innerHTML = CERT_LIST.map(item => {
+                    const completed = state[item.id] || false;
+                    const overdue = !completed && ppDays > item.maxDays;
+                    const nearDeadline = !completed && ppDays <= item.maxDays && ppDays >= item.maxDays - 7;
+                    let deadlineClass = '';
+                    let deadlineText = item.deadline;
+                    if (completed) {
+                        deadlineClass = 'completed';
+                        deadlineText = '✅ 已办理';
+                    } else if (overdue) {
+                        deadlineText = '⚠️ 已超期：' + item.deadline;
+                    } else if (nearDeadline) {
+                        deadlineText = '⏰ 即将截止：' + item.deadline;
+                    }
+                    return `<div class="doc-item ${completed ? 'completed' : ''}">
+                        <input type="checkbox" class="doc-checkbox" data-id="${item.id}" ${completed ? 'checked' : ''}>
+                        <div class="doc-content">
+                            <div class="doc-name">${item.name}</div>
+                            <div class="doc-desc">${item.desc}</div>
+                            <span class="doc-deadline ${deadlineClass}">${deadlineText}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                vaccineContainer.innerHTML = VACCINE_LIST.map(item => {
+                    const completed = state[item.id] || false;
+                    const overdue = !completed && ppDays > item.maxDays;
+                    let deadlineText = item.deadline;
+                    if (completed) deadlineText = '✅ 已接种';
+                    else if (overdue) deadlineText = '⚠️ 建议尽快接种：' + item.deadline;
+                    return `<div class="doc-item ${completed ? 'completed' : ''}">
+                        <input type="checkbox" class="doc-checkbox" data-id="${item.id}" ${completed ? 'checked' : ''}>
+                        <div class="doc-content">
+                            <div class="doc-name">${item.name}</div>
+                            <div class="doc-desc">${item.desc}</div>
+                            <span class="doc-deadline ${completed ? 'completed' : ''}">${deadlineText}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                // 绑定复选框事件
+                document.querySelectorAll('.doc-checkbox').forEach(cb => {
+                    cb.addEventListener('change', function() {
+                        const id = this.dataset.id;
+                        const st = getDocState();
+                        st[id] = this.checked;
+                        saveDocState(st);
+                        renderDocList();
+                        updateDocReminder();
+                    });
+                });
+
+                updateDocReminder();
+            }
+
+            function updateDocReminder() {
+                const state = getDocState();
+                const ppDays = getPPDays();
+                const alerts = [];
+
+                CERT_LIST.forEach(item => {
+                    if (!state[item.id] && ppDays > item.maxDays - 7 && !state[item.id]) {
+                        if (ppDays > item.maxDays) alerts.push(`📄 ${item.name} 已超期，请尽快办理`);
+                        else alerts.push(`📄 ${item.name} 即将截止 (${item.deadline})`);
+                    }
+                });
+                VACCINE_LIST.forEach(item => {
+                    if (!state[item.id] && ppDays >= item.maxDays - 5 && !state[item.id]) {
+                        if (ppDays > item.maxDays + 7) alerts.push(`💉 ${item.name} 建议尽快补种`);
+                        else alerts.push(`💉 ${item.name} 应接种 (${item.deadline})`);
+                    }
+                });
+
+                const alertBox = document.getElementById('docAlert');
+                const alertList = document.getElementById('docAlertList');
+                if (alerts.length > 0) {
+                    alertBox.style.display = 'block';
+                    alertList.innerHTML = alerts.map(a => `<li>${a}</li>`).join('');
+                    document.getElementById('docReminder').innerText = `📋 ${alerts.length}项待办提醒`;
+                } else {
+                    alertBox.style.display = 'none';
+                    document.getElementById('docReminder').innerText = '📋 证件疫苗均已完成';
+                }
+            }
+
+            function saveDocPage() {
+                // 页面已经通过复选框实时保存，这里只做反馈
+                flashBtn('saveDocBtn', '📋 保存证件疫苗状态');
+                updateDocReminder();
+            }
+
+            function init() {
+                updateAllDates();
+                loadBaby();
+                loadMom();
+                loadLearn();
+                renderDocList();
+
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', function() { switchTab(this.dataset.tab); });
+                });
+
+                document.getElementById('saveBabyBtn').addEventListener('click', saveBaby);
+                document.getElementById('saveMomBtn').addEventListener('click', saveMom);
+                document.getElementById('saveLearnBtn').addEventListener('click', saveLearn);
+                document.getElementById('saveDocBtn').addEventListener('click', saveDocPage);
+
+                document.getElementById('addTaskBtn').addEventListener('click', function() {
+                    const inp = document.getElementById('customTaskInput');
+                    const v = inp.value.trim();
+                    if (v) { addCustomTask(v, false); inp.value = ''; }
+                });
+
+                initMoods();
+                setInterval(updateAllDates, 60000);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
